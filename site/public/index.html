@@ -59,7 +59,7 @@
       <div class="scene" role="img" aria-label="PantryBot holding wheat beside a chicken in a mountain village"></div>
       <div class="wrap">
         <div class="intro">
-          <div class="badge mono"><span></span>Open research <b>·</b> Java Edition</div>
+          <div class="badge mono"><span></span>Open source <b>·</b> MIT license</div>
           <h1>PantryBot</h1>
           <p class="lead">An AI resident for your Minecraft world.</p>
           <p class="pitch">It farms, builds, and keeps the pantry stocked while your family is offline.</p>
@@ -121,12 +121,12 @@
 
     <section id="start" class="block">
       <div class="wrap">
-        <div class="mono kicker">Open source site · MIT</div>
-        <h2>Follow the project</h2>
-        <p class="deck">We’re sharing the experiments as we prepare the bot for release. Explore the website source, suggest a new trial or help us improve the research notes.</p>
+        <div class="mono kicker">Open source · MIT</div>
+        <h2>Run your own PantryBot</h2>
+        <p class="deck">Start with a disposable Java Edition 26.3 world, Docker Compose v2 and a model provider that supports the OpenAI Responses API.</p>
         <div class="actions">
-          <button class="btn green" id="setup">Release plans <svg aria-hidden="true"><use href="#arrow"/></svg></button>
-          <a class="btn" data-doc="README.md#contributing"><svg aria-hidden="true"><use href="#github"/></svg> Contribute</a>
+          <button class="btn green" id="setup">Setup guide <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <a class="btn" href="https://github.com/kebabmane/pantrybot-minecraft/blob/main/README.md#contributing"><svg aria-hidden="true"><use href="#github"/></svg> Contribute</a>
         </div>
       </div>
     </section>
@@ -134,7 +134,7 @@
   <footer>
     <div class="wrap">
       <a class="brand" href="#overview"><img src="./art/logo.svg" width="32" height="32" alt="">PantryBot</a>
-      <p>An independent project. Minecraft is a trademark of Mojang Studios.<br>PantryBot is unaffiliated with Mojang or Microsoft.</p>
+      <p>An independent project. Minecraft is a trademark of Mojang Studios.<br>PantryBot is unaffiliated with Mojang or Microsoft. <a href="https://github.com/kebabmane/pantrybot-site"><u>Site source</u></a></p>
       <a class="link" href="#overview">Back to top <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
   </footer>
@@ -153,7 +153,7 @@
     <h3>Remember the job</h3><p>The target goes into persistent memory. Even after a restart, PantryBot can check the chest and pick up where it left off.</p>
     <h3>Choose an action</h3><p>A language model sees the inventory, nearby blocks and pending work. It can choose from a set of game tools, such as harvesting wheat or crafting bread. Mineflayer performs each action.</p>
     <h3>React between decisions</h3><p>Every 400 milliseconds, code checks for urgent needs like hunger or a nearby threat. Players can say STOP to pause world changes until they give the all clear.</p>
-    <a class="link" data-doc="README.md#how-it-works">Read the architecture notes ↗</a>
+    <a class="link" href="https://github.com/kebabmane/pantrybot-minecraft/blob/main/README.md#how-it-works">Read the architecture notes ↗</a>
   </template>
   <template id="team-content">
     <div class="mono kicker">Shared work board</div>
@@ -165,14 +165,15 @@
     <a class="btn green" href="#research">See the trials <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
   </template>
   <template id="setup-content">
-    <div class="mono kicker">Release plans</div>
-    <h2 id="dialog-title">Running PantryBot</h2>
-    <p>The website and research reports are public. The bot itself is still in development and there’s no public install package yet.</p>
-    <h3>What we use today</h3>
-    <p>Our prototype runs on a Minecraft Java Edition 26.3 survival server. We use Docker Compose to run the bots and connect them to a language model through a relay.</p>
-    <h3>What we want to test next</h3>
-    <p>Can a fresh household repeat the iron result with all fixes in place from day one? We want to compare runs of equal length and see how much model time each job takes.</p>
-    <a class="btn green" data-doc="README.md#contributing">Suggest an experiment ↗</a>
+    <div class="mono kicker">Getting started</div>
+    <h2 id="dialog-title">Your first resident</h2>
+    <h3>1. Test the build</h3><p>Clone the source, run the tests and build the resident image with Docker.</p>
+    <code>git clone https://github.com/kebabmane/pantrybot-minecraft.git<br>cd pantrybot-minecraft<br>make test &amp;&amp; make build</code>
+    <h3>2. Configure your world</h3><p>Copy resident/agent.json to the host path in Compose and set your server, player name and home. The sample assumes offline authentication on a private server. Use a separate test world before trying your main save.</p>
+    <h3>3. Connect the model</h3><p>Follow the installation guide to prepare the host directories, networks and relay credentials. Pin the built image in release.env and set PANTRYBOT_DNS.</p>
+    <code>docker compose --env-file release.env -f resident/compose.yaml up -d</code>
+    <h3>4. Say hello</h3><code>/tell PantryBot hello</code>
+    <a class="btn green" href="https://github.com/kebabmane/pantrybot-minecraft/blob/main/README.md#getting-started">Full installation guide ↗</a>
   </template>
 </body>
 </html>

@@ -6,7 +6,7 @@
 
 What happens when a Minecraft survival player keeps working after everyone else logs off? We started with a bot that could keep a bread chest stocked. Now we’re testing how a farmer, miner, guard and coordinator share work.
 
-This repository contains the open-source website and public field reports. The bot runtime is still in development.
+This repository contains the open-source website and public field reports. The [PantryBot source and installation guide](https://github.com/kebabmane/pantrybot-minecraft) are available in a separate MIT-licensed repository.
 
 ## Field reports
 

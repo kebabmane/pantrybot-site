@@ -77,7 +77,7 @@ function linkDocuments() {
 }
 
 if (repository) {
-  $('#source').href = repository
+  $('#source').href = 'https://github.com/kebabmane/pantrybot-minecraft'
   $('#source').innerHTML = '<svg aria-hidden="true"><use href="#github"/></svg> GitHub <svg aria-hidden="true"><use href="#external"/></svg>'
 }
 
