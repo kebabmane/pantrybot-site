@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Meet PantryBot and three AI teammates living in a family Minecraft survival world. Explore the open-source project, experiments and field notes.">
+  <meta name="repository" content="">
+  <meta property="og:title" content="PantryBot · An AI resident for Minecraft">
+  <meta property="og:description" content="Meet the four bots behind our Minecraft household and explore what worked, what failed and what we changed.">
+  <meta property="og:image" content="https://kebabmane.github.io/pantrybot-site/art/day.webp">
+  <meta property="og:url" content="https://kebabmane.github.io/pantrybot-site/">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>PantryBot · An AI resident for Minecraft</title>
+  <link rel="icon" href="./art/logo.svg">
+  <script>
+    try {
+      if (localStorage.getItem('pantry-theme') === 'night') document.documentElement.dataset.theme = 'night'
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 20 20"><path d="M2 9h12l-5-5 1.6-1.6L18.2 10l-7.6 7.6L9 16l5-5H2z"/></symbol>
+    <symbol id="external" viewBox="0 0 20 20"><path d="M5 3h12v12h-2.4V7L4 17.6 2.4 16 13 5.4H5z"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" d="M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path d="M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.8-1.5-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.1c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+    <symbol id="sprout" viewBox="0 0 18 18">
+      <path fill="#20362a" d="M0 3h6v1h2v2h2V4h2V3h2V2h4v6h-2v2h-5v2h-1v3h4v2H4v-2h4v-4H4v-1H2V8H0z"/>
+      <path fill="#86ce48" d="M1 4h5v1h1v2h1v2H5V8H3V7H1zm10 2h2V4h2V3h2v3h-2v1h-2v1h-2z"/>
+      <path fill="#40933c" d="M3 8h2v1h3v1H5V9H3zm7 0h3V7h2V6h2v1h-1v1h-1v1h-5zM8 7h1v8H8z"/>
+    </symbol>
+  </svg>
+  <a class="skip" href="#overview">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#overview"><img src="./art/logo.svg" width="42" height="42" alt="">PantryBot</a>
+      <nav aria-label="Main" id="navigation">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#bots">Meet the bots</a>
+        <a href="#research">Research</a>
+        <a href="#progress">Progress</a>
+      </nav>
+      <div class="tools">
+        <button id="theme" class="icon-button" aria-label="Switch to night">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M20.8 14.1A9 9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g></svg>
+        </button>
+        <a class="btn dark" id="source" href="#start">Get started <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <button class="icon-button" id="menu" aria-label="Toggle navigation" aria-controls="navigation" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20v3H2zm0 7h20v3H2zm0 7h20v3H2z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="overview" class="hero">
+      <div class="scene" role="img" aria-label="PantryBot holding wheat beside a chicken in a mountain village"></div>
+      <div class="wrap">
+        <div class="intro">
+          <div class="badge mono"><span></span>Open research <b>·</b> Java Edition</div>
+          <h1>PantryBot</h1>
+          <p class="lead">An AI resident for your Minecraft world.</p>
+          <p class="pitch">It farms, builds, and keeps the pantry stocked while your family is offline.</p>
+          <div class="actions">
+            <a class="btn green" href="#research">Explore research <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <button class="btn" id="how"><svg aria-hidden="true"><use href="#book"/></svg> How it works</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bots" class="block">
+      <div class="wrap">
+        <div class="section-head">
+          <h2><svg aria-hidden="true"><use href="#sprout"/></svg>Meet the bots</h2>
+          <button class="link" id="team">How they work together <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+        <div class="crew"></div>
+      </div>
+    </section>
+
+    <section id="research" class="block">
+      <div class="wrap">
+        <div class="mono kicker">Field research</div>
+        <h2>Can four bots beat one?</h2>
+        <p class="deck">We needed enough iron for armour and enough food for everyone. We set targets before each trial, then checked the world every ten minutes to see what the bots actually got done.</p>
+        <div class="trials" role="group" aria-label="Select experiment"></div>
+        <article class="report" aria-live="polite" aria-atomic="true"></article>
+        <details class="method">
+          <summary>How we measured the results</summary>
+          <p>We counted iron in chests, inventories and equipped gear. An ingot counts as one unit, so crafting a chestplate from eight ingots keeps all eight units in the total. A lost shield costs one. Food counts include only ready-to-eat items. A handoff means one bot finished a job another posted.</p>
+          <p>For the final trial, the team needed to gain at least 12 iron units and double the solo rate if the solo bot found any. Food had to hold steady or rise, with at least eight portions in reserve at 95% of checks. We also wanted 30 new light sources near home.</p>
+          <p>Each trial ran in the same survival world without a reset. We also checked deaths, message bursts and duplicate jobs. Conditions and run lengths varied, so these are case studies from one server. A longer solo run and a repeat with the fixes in place from the start would give us a stronger comparison.</p>
+        </details>
+        <details class="method">
+          <summary>Offline study · Can a tiny model learn pantry rules?</summary>
+          <p>Should the bot deposit bread, craft more, or wait? We trained an 839-parameter neural network on 5,600 examples generated by our rules. We then checked its choices against those rules on 1,392 separate examples.</p>
+          <p>The network matched the rules 83.69% of the time. It proposed 143 actions that failed a precondition. With code checking the decisions, agreement rose to 91.95% and no invalid proposals got through.</p>
+          <p>The rules supplied all the answers. This test measures how closely a small model can imitate them. It tells us nothing yet about keeping a real household fed.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="progress" class="block">
+      <div class="wrap">
+        <div class="mono kicker">Development log</div>
+        <h2>Progress over time</h2>
+        <div class="progress-layout">
+          <div class="timeline"></div>
+          <figure>
+            <figcaption><h3>Inside a model turn</h3>One bot, before and after the November 1 tool changes.</figcaption>
+            <div class="legend mono"><span>Before</span><span>After</span></div>
+            <div id="metrics"></div>
+            <a class="link" data-doc="docs/blog/building-pantrybot.md">Read the build story <svg aria-hidden="true"><use href="#external"/></svg></a>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="start" class="block">
+      <div class="wrap">
+        <div class="mono kicker">Open source site · MIT</div>
+        <h2>Follow the project</h2>
+        <p class="deck">We’re sharing the experiments as we prepare the bot for release. Explore the website source, suggest a new trial or help us improve the research notes.</p>
+        <div class="actions">
+          <button class="btn green" id="setup">Release plans <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <a class="btn" data-doc="README.md#contributing"><svg aria-hidden="true"><use href="#github"/></svg> Contribute</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#overview"><img src="./art/logo.svg" width="32" height="32" alt="">PantryBot</a>
+      <p>An independent project. Minecraft is a trademark of Mojang Studios.<br>PantryBot is unaffiliated with Mojang or Microsoft.</p>
+      <a class="link" href="#overview">Back to top <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </footer>
+
+  <dialog aria-labelledby="dialog-title">
+    <form method="dialog"><button class="icon-button close" aria-label="Close">×</button></form>
+    <div id="dialog-content"></div>
+  </dialog>
+
+  <template id="how-content">
+    <div class="mono kicker">Under the hood</div>
+    <h2 id="dialog-title">How it works</h2>
+    <p>We want to come back to a world that’s a little better than we left it. PantryBot has to earn that progress as a regular survival player, without creative mode or operator commands.</p>
+    <p>A family member can whisper a request in game or speak through an optional Mumble voice bridge.</p>
+    <code>/tell PantryBot always keep 8 bread in the shared chest</code>
+    <h3>Remember the job</h3><p>The target goes into persistent memory. Even after a restart, PantryBot can check the chest and pick up where it left off.</p>
+    <h3>Choose an action</h3><p>A language model sees the inventory, nearby blocks and pending work. It can choose from a set of game tools, such as harvesting wheat or crafting bread. Mineflayer performs each action.</p>
+    <h3>React between decisions</h3><p>Every 400 milliseconds, code checks for urgent needs like hunger or a nearby threat. Players can say STOP to pause world changes until they give the all clear.</p>
+    <a class="link" data-doc="README.md#how-it-works">Read the architecture notes ↗</a>
+  </template>
+  <template id="team-content">
+    <div class="mono kicker">Shared work board</div>
+    <h2 id="dialog-title">One job at a time</h2>
+    <p>Each bot can post a job, claim someone else’s request, or mark its own work complete. A claim expires so another bot can take over if the first gets stuck. Messages between bots carry information. Only players can give orders.</p>
+    <h3>When the miner needed help</h3>
+    <p>In the first trial, QuarryBot asked for supplies. PantryBot delivered bread and sticks. That exchange worked, but both bots also searched for iron and neither found any.</p>
+    <p>By the third trial, the miner handled tunnels, the farmer kept the reserve full and the guard patrolled. PantryBot could turn the iron into armour. The team completed eight handoffs without duplicating a job.</p>
+    <a class="btn green" href="#research">See the trials <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </template>
+  <template id="setup-content">
+    <div class="mono kicker">Release plans</div>
+    <h2 id="dialog-title">Running PantryBot</h2>
+    <p>The website and research reports are public. The bot itself is still in development and there’s no public install package yet.</p>
+    <h3>What we use today</h3>
+    <p>Our prototype runs on a Minecraft Java Edition 26.3 survival server. We use Docker Compose to run the bots and connect them to a language model through a relay.</p>
+    <h3>What we want to test next</h3>
+    <p>Can a fresh household repeat the iron result with all fixes in place from day one? We want to compare runs of equal length and see how much model time each job takes.</p>
+    <a class="btn green" data-doc="README.md#contributing">Suggest an experiment ↗</a>
+  </template>
+</body>
+</html>
